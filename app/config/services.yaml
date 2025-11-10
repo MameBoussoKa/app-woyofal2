@@ -1,0 +1,13 @@
+core:
+  session:
+    class: Session
+    arguments:
+  database:
+    class: Database
+    arguments:
+
+repository:
+  AchatRepository:
+    class: AchatRepository
+    arguments:
+      - '@database'

@@ -1,0 +1,81 @@
+﻿1. AppWoyofal
+L’application AppWoyofal   simule le système de  prépaiement d’électricité de la  Senelec .b
+   1. Besoins
+* Vérifier l'existence du numéro de compteur
+* Générer l’achat(référence, code de recharge,  nombre de Kilowatt,date et heure ,tranche,prix Kw) en fonction des tranches.
+   * Entree ⇒numero compteur, montant
+   * Sortie ⇒ Achat ou Erreur
+   2.  Règles d Gestion
+* Chaque numéro de compteur est associé à un client
+* Lorsqu’un client achète un crédit Woyofal, ce montant est soumis à un système de tranches de paiement. Ces tranches permettent à l’utilisateur de bénéficier de tarifs progressifs, c’est-à-dire que plus il consomme, plus le kWh devient cher*
+
+
+  
+
+* Les tranches se remettent à zéro chaque mois (souvent le 1er du mois).
+
+   1.  Choix Techniques
+   * Langage ⇒ Php Orienté Objet
+   * Communication ⇒ Rest Api (Les contrôleurs reçoivent et retournent du Json)
+   * BD ⇒ Base de donnée cloud PostgreSql                    
+   * Outils de test ⇒ Rest HttpClient extension vscode
+
+
+   2.  Déploiement
+   * Créer une image AppWoyofal et le déployer sur le dockerHub
+   * NGINX sera utilisée  comme server web
+   * Déployé l’image AppWoyofal dans render
+                                                                            
+   3. Critères Acceptation
+   * Toutes les demandes  d’achat (date,heure,localisation,@Ip,statut[Success|Échec],numero compteur , code recharge,nombre KWT) sont journalisées
+   * Les controllers de AppWoyofal retournent et reçoivent du Json
+   * Structure des Réponse
+Réponse Success
+	Réponse Error
+	{
+   data:{
+        compteur: “xxx”,
+        reference: “xxx”,
+        code : “xxx”,
+        date:”xxxx”
+        tranche:”xxxx”,
+        prix:”xxxx”,
+       nbreKwt:”xxxx”,
+       client:”nom et prénom”
+   },
+    statut:”success”,
+   code: 200
+   message : “Achat effectué avec succès”
+} 
+
+
+	{
+     data:null,
+     statut:”error”,
+     code: 404
+    message : “Le numéro de compteur non retrouvé”
+} 
+
+
+	
+
+
+
+   4.   Architecture 
+   * Vous récupérer la dépendance de votre projet du Sprint2
+
+
+
+
+   2. MaxITSA
+   1. Les US
+   * US1 : En tant que client je peux acheter un code woyofal  à partir de mon compte principal sur MAXITSA.
+   2. Critères Acceptation
+   1. Lors d’un achat d’un code le numéro compteur et montant sont obligatoires
+   2. On devra vérifier la disponibilité du montant dans le compte principal
+   3. Un reçu est généré une fois que la transaction est réussie.  Les informations du reçu sont:
+   * Nom et Prénom du client enregistré auprès de la SENELEC
+   * Numéro du compteur
+   * Code de recharge (Nbre KW)
+   * Date et Heure
+   * Tranche et prix unitaire du KWH

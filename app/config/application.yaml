@@ -1,0 +1,26 @@
+database:
+    driver: postgres
+    host: localhost
+    name: api_db
+    user: root
+    password: root
+    port: 5432
+    charset: utf8
+
+app:
+    name: Woyofal API
+    version: 1.0.0
+    environment:
+    development: true
+    timezone: Africa/Dakar
+    base_path: /api
+    debug: true
+    locale: fr
+    url: http://localhost:8000
+
+security:
+    jwt:
+        secret: 63a50c5cad596099dc3343183ec5a17b
+        expiry: 3600
+    cors:
+        origins: ['*']

@@ -1,0 +1,33 @@
+{
+  "name": "twist/php-api-template",
+  "description": "Template moderne et léger pour créer une **API REST PHP** sans framework, suivant une **architecture en couches** et les meilleures pratiques de développement.",
+  "type": "project",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/",
+      "App\\Entity\\": "src/entity/",
+      "App\\Controller\\": "src/controller/",
+      "App\\Service\\": "src/service/",
+      "App\\Repository\\": "src/repository/",
+      "App\\Config\\": "app/config/",
+      "App\\Core\\": "app/core/",
+      "App\\Core\\Abstract\\": "app/core/abstract/",
+      "App\\Coree\\Interfaces\\": "app/core/interfaces/",
+      "App\\Core\\Middlewares\\": "app/core/middlewares",
+      "App\\Migrations\\": "migrations/",
+      "App\\Seeders\\": "seeders/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Twist Price",
+      "email": "tapha.ednayas313@gmail.com"
+    }
+  ],
+  "minimum-stability": "stable",
+  "require": {
+    "php": "^8.1",
+    "vlucas/phpdotenv": "^5.6"
+  }
+}
